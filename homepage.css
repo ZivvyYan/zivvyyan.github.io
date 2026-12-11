@@ -278,21 +278,23 @@ html:not([data-season]) [data-landscape='winter'],
 }
 .cabin-wish {
   position: absolute;
-  left: calc(100% - .12rem);
+  right: calc(100% + .1rem);
   bottom: .6rem;
   color: #ffe6b9;
-  font: 600 .8rem/1.15 'Songti SC', SimSun, 'Microsoft YaHei', serif;
+  font: 700 1.05rem/1.15 'Caveat', 'Segoe Print', cursive;
   white-space: nowrap;
   text-shadow: 0 0 2px #482611, 0 1px 3px #482611, 0 0 8px #c47739;
   pointer-events: none;
   -webkit-text-stroke-width: 0;
   animation: cabin-wish-reveal .28s ease-out both;
 }
+.cabin-wish-cake {
+  margin-inline-start: .2em;
+  font: .8rem/1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  text-shadow: none;
+}
 @keyframes cabin-wish-reveal {
   from { opacity: 0; transform: translateY(3px); }
-}
-@media (max-width: 68rem), (max-aspect-ratio: 4/3) {
-  .cabin-wish { left: auto; right: calc(100% - .12rem); }
 }
 .page-sheet {
   width: min(52rem, calc(100% - 9rem));
@@ -777,13 +779,16 @@ h1 {
   .timeline-row { grid-template-columns: 9rem minmax(0, 1fr); gap: .2rem 1rem; }
 }
 
+@media (max-width: 39rem), (hover: none) and (pointer: coarse) {
+  .cabin-candles { display: none; }
+}
+
 @media (max-width: 39rem) {
   :root:not([data-view='academic']) .page-sheet { margin-top: max(2.9rem, 5vh); }
   .page-sheet { width: calc(100% - 2rem); margin: max(1rem, 4vh) auto 2.7rem; border-radius: .8rem; }
   .wrap { width: calc(100% - 2rem); }
   .hero-nav { justify-content: center; padding: .9rem 0; }
   .ridge-hiker { left: calc(100% - 1rem); width: .92rem; --climb-run: .26rem; --climb-rise: 2.8rem; }
-  .cabin-candles { left: calc(100% - .85rem); width: 1.65rem; gap: 3px; }
   .nav-links { gap: clamp(.9rem, 5vw, 1.45rem); font-size: .8125rem; }
   .hero-body {
     grid-template-columns: minmax(0, 1fr);
