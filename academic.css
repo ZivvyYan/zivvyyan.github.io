@@ -33,7 +33,7 @@ html[data-view='academic'] {
 }
 [data-view='academic'] h2,
 [data-view='academic'] h3 { text-shadow: none; }
-[data-view='academic'] :is(.winter-scene, .embers, .portrait-cat, .portrait-switch-note) { display: none; }
+[data-view='academic'] :is(.season-scene, .season-pulls, .embers, .portrait-cat, .portrait-switch-note) { display: none; }
 [data-view='academic'] .page-sheet {
   width: min(var(--academic-width), calc(100% - 2 * var(--academic-gutter)));
   margin: 5rem auto 0;

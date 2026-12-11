@@ -10,19 +10,38 @@
   <meta property="og:type" content="website">
   <title>Ziwei Yan, Nanjing University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="homepage.css?v=5e5b70eb0585">
-  <link rel="stylesheet" href="academic.css?v=4d42dbb62ff8">
+  <link rel="stylesheet" href="homepage.css?v=818e24789b67">
+  <link rel="stylesheet" href="academic.css?v=27597a08ff3f">
   <script>
+    function seasonInNanjing(date = new Date()) {
+      const month = Number(new Intl.DateTimeFormat('en-US', {
+        month: 'numeric',
+        timeZone: 'Asia/Shanghai',
+      }).format(date));
+      return ['winter', 'spring', 'summer', 'autumn'][Math.floor(month / 3) % 4];
+    }
+    document.documentElement.dataset.season = seasonInNanjing();
     if (new URLSearchParams(location.search).get('view') === 'academic') {
       document.documentElement.dataset.view = 'academic';
     }
   </script>
-  <script src="script.js?v=064d5b923a34" defer></script>
+  <script src="script.js?v=cf511024d491" defer></script>
 </head>
 <body>
-  <div class="winter-scene" aria-hidden="true"></div>
+  <div class="season-scene" aria-hidden="true">
+    <div class="season-landscape" data-landscape="spring"></div>
+    <div class="season-landscape" data-landscape="summer"></div>
+    <div class="season-landscape" data-landscape="autumn"></div>
+    <div class="season-landscape" data-landscape="winter"></div>
+  </div>
   <canvas class="embers" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="season-pulls" role="group" aria-label="Landscape season" hidden>
+    <button type="button" data-pull="spring" aria-label="Spring" aria-pressed="false"></button>
+    <button type="button" data-pull="summer" aria-label="Summer" aria-pressed="false"></button>
+    <button type="button" data-pull="autumn" aria-label="Autumn" aria-pressed="false"></button>
+    <button type="button" data-pull="winter" aria-label="Winter" aria-pressed="false"></button>
+  </div>
   <div class="page-sheet">
   <main id="main">
     <section id="about" class="hero" aria-labelledby="name">

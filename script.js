@@ -53,18 +53,54 @@ const portraitCat = portraitFrame.querySelector('.portrait-cat');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const page = document.documentElement;
 const themeColor = document.querySelector('meta[name="theme-color"]');
+const seasonPulls = document.querySelector('.season-pulls');
+const seasonButtons = [...seasonPulls.querySelectorAll('[data-pull]')];
+const landscapes = new Map([...document.querySelectorAll('[data-landscape]')]
+  .map(landscape => [landscape.dataset.landscape, landscape]));
+let seasonRequest = 0;
 const catActions = ['paw', 'roll', 'stretch'];
 let lastCatAction;
 let catGaze = 'rest';
 let petTimer;
 let changingView = false;
 
+function syncThemeColor() {
+  themeColor.content = page.dataset.view === 'academic'
+    ? '#f8f9fa'
+    : getComputedStyle(page).getPropertyValue('--season-base').trim();
+}
+
+function showSeason(season) {
+  page.dataset.season = season;
+  seasonButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.pull === season));
+  });
+  syncThemeColor();
+}
+
+async function pullSeason(season) {
+  const request = ++seasonRequest;
+  const landscape = landscapes.get(season);
+  if (page.dataset.season === season) return;
+  if (!landscape.hasAttribute('data-ready')) {
+    const image = new Image();
+    image.src = 'assets/' + season + '-village.webp';
+    try {
+      await image.decode();
+    } catch {
+      return;
+    }
+    landscape.setAttribute('data-ready', '');
+  }
+  if (request === seasonRequest) showSeason(season);
+}
+
 function setAcademicView(active) {
   if (active) page.dataset.view = 'academic';
   else delete page.dataset.view;
   portraitSwitch.setAttribute('aria-pressed', String(active));
-  portraitSwitch.title = active ? 'Switch to winter view' : 'Switch to academic view';
-  themeColor.content = active ? '#f8f9fa' : '#dce9f2';
+  portraitSwitch.title = active ? 'Switch to landscape view' : 'Switch to academic view';
+  syncThemeColor();
   if (context && !active) sizeSparks();
   syncMotion();
 }
@@ -268,6 +304,13 @@ if (context) {
   });
 }
 
+const initialSeason = page.dataset.season || 'winter';
+landscapes.get(initialSeason).setAttribute('data-ready', '');
+showSeason(initialSeason);
+seasonPulls.hidden = false;
+seasonButtons.forEach(button => {
+  button.addEventListener('click', () => pullSeason(button.dataset.pull));
+});
 setAcademicView(academicViewFromUrl());
 portraitSwitch.hidden = false;
 window.addEventListener('popstate', () => setAcademicView(academicViewFromUrl()));
