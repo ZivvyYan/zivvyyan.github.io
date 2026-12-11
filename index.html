@@ -10,14 +10,14 @@
   <meta property="og:type" content="website">
   <title>Ziwei Yan, Nanjing University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="homepage.css?v=31589c76febe">
-  <link rel="stylesheet" href="academic.css?v=45ffa8bfcc3e">
+  <link rel="stylesheet" href="homepage.css?v=5e5b70eb0585">
+  <link rel="stylesheet" href="academic.css?v=4d42dbb62ff8">
   <script>
     if (new URLSearchParams(location.search).get('view') === 'academic') {
       document.documentElement.dataset.view = 'academic';
     }
   </script>
-  <script src="script.js?v=88462d1aff0b" defer></script>
+  <script src="script.js?v=064d5b923a34" defer></script>
 </head>
 <body>
   <div class="winter-scene" aria-hidden="true"></div>
@@ -42,8 +42,13 @@
         <div class="portrait-frame">
           <button class="portrait-switch" type="button" aria-label="Academic view" aria-pressed="false" title="Switch to academic view" hidden>
             <img class="profile-portrait" src="assets/ziwei-yan-portrait.jpg" alt="Portrait of Ziwei Yan" width="1280" height="1280">
-            <span class="portrait-switch-label" aria-hidden="true">Academic view</span>
           </button>
+          <div class="portrait-switch-note" aria-hidden="true">
+            <svg viewBox="0 0 78 38" focusable="false">
+              <path d="M6 29C24 33 54 31 66 8M51 11l17-6 2 17"/>
+            </svg>
+            <span>click here to switch<br>to a brief version!</span>
+          </div>
           <noscript><img class="profile-portrait" src="assets/ziwei-yan-portrait.jpg" alt="Portrait of Ziwei Yan" width="1280" height="1280"></noscript>
           <button class="portrait-cat" type="button" aria-label="Play with the pixel cat" data-pose="rest">
             <span class="cat-sprite" aria-hidden="true"></span>

@@ -49,7 +49,6 @@ const context = canvas.getContext('2d');
 const motionButton = document.querySelector('.motion-button');
 const portraitFrame = document.querySelector('.portrait-frame');
 const portraitSwitch = portraitFrame.querySelector('.portrait-switch');
-const switchLabel = portraitSwitch.querySelector('.portrait-switch-label');
 const portraitCat = portraitFrame.querySelector('.portrait-cat');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const page = document.documentElement;
@@ -65,7 +64,6 @@ function setAcademicView(active) {
   else delete page.dataset.view;
   portraitSwitch.setAttribute('aria-pressed', String(active));
   portraitSwitch.title = active ? 'Switch to winter view' : 'Switch to academic view';
-  switchLabel.textContent = active ? 'Winter view' : 'Academic view';
   themeColor.content = active ? '#f8f9fa' : '#dce9f2';
   if (context && !active) sizeSparks();
   syncMotion();
@@ -85,16 +83,23 @@ async function flipPortrait(update) {
       page.removeAttribute('data-changing-view');
     }
   } else if (typeof portraitSwitch.animate === 'function') {
-    const fold = 'perspective(620px) rotateY(90deg)';
-    await portraitSwitch.animate([{ transform: 'none' }, { transform: fold }], {
-      duration: 230,
-      easing: 'ease-in',
-    }).finished;
+    const sheet = document.querySelector('.page-sheet');
+    const fold = 'perspective(640px) rotateY(90deg)';
+    await Promise.all([
+      portraitSwitch.animate([{ transform: 'none' }, { transform: fold }], {
+        duration: 270,
+        easing: 'cubic-bezier(.45, 0, .8, .55)',
+      }).finished,
+      sheet.animate([{ opacity: 1 }, { opacity: .52 }], { duration: 270, easing: 'ease-in' }).finished,
+    ]);
     update();
-    await portraitSwitch.animate([{ transform: fold }, { transform: 'none' }], {
-      duration: 270,
-      easing: 'ease-out',
-    }).finished;
+    await Promise.all([
+      portraitSwitch.animate([{ transform: fold }, { transform: 'none' }], {
+        duration: 360,
+        easing: 'cubic-bezier(.18, .62, .2, 1)',
+      }).finished,
+      sheet.animate([{ opacity: .52 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' }).finished,
+    ]);
   } else {
     update();
   }

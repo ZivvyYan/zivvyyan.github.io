@@ -5,6 +5,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Caveat';
+  src: url('assets/fonts/Caveat-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --serif: 'Times New Roman', 'Liberation Serif', Times, serif;
@@ -182,23 +189,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: 50%;
   background: transparent;
 }
-.portrait-switch-label {
+.portrait-switch-note {
   position: absolute;
-  left: 50%;
-  bottom: .5rem;
-  transform: translateX(-50%);
-  max-width: 100%;
-  padding: .18rem .42rem;
-  border: 1px solid #ffffff85;
-  border-radius: .3rem;
-  background: #f4f8fbed;
-  color: #29415a;
-  font: 650 .64rem/1.25 var(--ui);
+  z-index: 1;
+  right: .55rem;
+  bottom: -3.2rem;
+  color: #ffd550;
+  font: 700 1.48rem/.91 'Caveat', 'Segoe Print', cursive;
+  letter-spacing: -.017em;
+  text-align: center;
+  text-shadow: -1px -1px #765017, 1px -1px #765017, -1px 1px #765017, 1px 1px #765017, 0 2px 4px #422c1e38;
+  transform: rotate(-6deg);
   white-space: nowrap;
   pointer-events: none;
+  -webkit-text-stroke-width: 0;
 }
-.portrait-switch:hover .portrait-switch-label,
-.portrait-switch:focus-visible .portrait-switch-label { background: #fff; }
+.portrait-switch-note svg {
+  position: absolute;
+  width: 3.45rem;
+  right: 1.45rem;
+  bottom: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px #765017) drop-shadow(0 -1px 1px #765017);
+}
+.portrait-switch[hidden] + .portrait-switch-note { display: none; }
 .portrait-cat {
   position: absolute;
   z-index: 2;
@@ -550,6 +569,9 @@ h1 {
     text-align: center;
   }
   .portrait-frame { justify-self: center; width: clamp(6.2rem, 27vw, 8rem); }
+  .portrait-frame:has(.portrait-switch-note) { margin-bottom: 2.4rem; }
+  .portrait-switch-note { right: -.85rem; bottom: -2.38rem; font-size: 1.24rem; }
+  .portrait-switch-note svg { width: 2.42rem; right: 1.32rem; }
   .portrait-cat { top: -24%; right: -10%; width: clamp(3.55rem, 15vw, 4.25rem); }
   .hero-identity h1 { font-size: clamp(2.7rem, 10vw, 3.5rem); }
   .affiliation { margin-top: .35rem; font-size: 1.08rem; }
