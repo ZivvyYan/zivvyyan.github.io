@@ -276,55 +276,23 @@ html:not([data-season]) [data-landscape='winter'],
   0%, 40%, 100% { transform: translateX(-50%) rotate(-5deg) scaleY(.92); }
   62%, 82% { transform: translateX(-50%) rotate(6deg) scaleY(1.08); }
 }
-.cabin-lantern {
-  position: fixed;
-  width: min(19rem, calc(100% - 2rem));
-  padding: 2.35rem 1.4rem 1.65rem;
-  overflow: hidden;
-  border: 1px solid #d2a15e;
-  border-radius: 1.05rem;
-  background: radial-gradient(ellipse at 50% 40%, #fff2ce, transparent 70%), #f6e5cb;
-  color: #633523;
-  text-align: center;
-  box-shadow: 0 0 5rem #ec9d4c50, inset 0 0 1.75rem #b66d351a;
-  -webkit-text-stroke-width: 0;
-}
-.cabin-lantern[open] { animation: lantern-open .32s ease-out; }
-.cabin-lantern::backdrop { background: #21192377; backdrop-filter: blur(4px); }
-@keyframes lantern-open {
-  from { opacity: 0; transform: translateY(6px) scale(.96); }
-}
-.lantern-close {
+.cabin-wish {
   position: absolute;
-  top: .65rem;
-  right: .65rem;
-  width: 1.9rem;
-  height: 1.9rem;
-  padding: 0;
-  border: 1px solid #b0794b5e;
-  border-radius: 50%;
-  background: #fff5deaa;
-  color: #754629;
-  font: 400 1.25rem/1 var(--ui);
+  left: calc(100% - .12rem);
+  bottom: .6rem;
+  color: #ffe6b9;
+  font: 600 .8rem/1.15 'Songti SC', SimSun, 'Microsoft YaHei', serif;
+  white-space: nowrap;
+  text-shadow: 0 0 2px #482611, 0 1px 3px #482611, 0 0 8px #c47739;
+  pointer-events: none;
+  -webkit-text-stroke-width: 0;
+  animation: cabin-wish-reveal .28s ease-out both;
 }
-.lantern-mark {
-  width: 5.25rem;
-  margin: 0 auto .74rem;
-  border: 1px solid #c68147;
-  border-radius: 46% 46% 42% 42%;
-  background: radial-gradient(ellipse at 50% 58%, #ffe8a4, #f2ab69);
-  box-shadow: 0 0 1.35rem #f6ac4b55, inset 0 0 1rem #b9693c47;
-  font: 700 2.9rem/1.7 'Kaiti SC', KaiTi, STKaiti, 'Songti SC', serif;
+@keyframes cabin-wish-reveal {
+  from { opacity: 0; transform: translateY(3px); }
 }
-.lantern-wish { margin-top: .55rem; font: 1.05rem/1.5 'Songti SC', SimSun, serif; }
-.lantern-water {
-  display: block;
-  width: 6rem;
-  margin: .95rem auto 0;
-  fill: none;
-  stroke: #a06a4f;
-  stroke-width: 1.25;
-  stroke-linecap: round;
+@media (max-width: 68rem), (max-aspect-ratio: 4/3) {
+  .cabin-wish { left: auto; right: calc(100% - .12rem); }
 }
 .page-sheet {
   width: min(52rem, calc(100% - 9rem));
@@ -901,7 +869,7 @@ h1 {
   h2, h3 { text-shadow: none; }
   body, .page-sheet { background: white; color: black; }
   .page-sheet { width: 100%; margin: 0; border: 0; box-shadow: none; backdrop-filter: none; }
-  .season-scene, .season-pulls, .cabin-candles, .cabin-lantern, .embers, .hero-nav, .motion-button, .portrait-cat, .skip-link, .copy-email, .footer a { display: none; }
+  .season-scene, .season-pulls, .cabin-candles, .embers, .hero-nav, .motion-button, .portrait-cat, .skip-link, .copy-email, .footer a { display: none; }
   .portrait-frame::before, .portrait-frame::after { display: none; }
   .bio, .affiliation, .profile-links a, .file-type { color: black; }
   .wrap { width: 100%; }

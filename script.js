@@ -54,7 +54,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const page = document.documentElement;
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const cabinCandles = document.querySelector('.cabin-candles');
-const cabinLantern = document.getElementById('cabin-lantern');
+const cabinWish = document.getElementById('cabin-wish');
 const seasonPulls = document.querySelector('.season-pulls');
 const seasonButtons = [...seasonPulls.querySelectorAll('[data-pull]')];
 const landscapes = new Map([...document.querySelectorAll('[data-landscape]')]
@@ -66,7 +66,7 @@ let catGaze = 'rest';
 let petTimer;
 let changingView = false;
 
-function isLanternDay(date = new Date()) {
+function isBirthday(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     month: 'numeric',
     day: 'numeric',
@@ -77,16 +77,12 @@ function isLanternDay(date = new Date()) {
   return month === 2 && day === 2;
 }
 
-cabinCandles.toggleAttribute('data-lit', isLanternDay());
+cabinCandles.toggleAttribute('data-lit', isBirthday());
 cabinCandles.hidden = false;
 cabinCandles.addEventListener('click', () => {
   cabinCandles.setAttribute('data-lit', '');
-  cabinLantern.showModal();
-});
-cabinLantern.addEventListener('click', event => {
-  if (event.target !== cabinLantern) return;
-  const bounds = cabinLantern.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) cabinLantern.close();
+  cabinWish.hidden = false;
+  cabinCandles.setAttribute('aria-expanded', 'true');
 });
 
 function syncThemeColor() {
