@@ -1,0 +1,219 @@
+const figureDialog = document.querySelector('.figure-dialog');
+document.querySelectorAll('[data-figure]').forEach(button => {
+  button.addEventListener('click', () => {
+    const preview = figureDialog.querySelector('.dialog-image');
+    preview.src = button.dataset.figure;
+    preview.alt = button.dataset.alt || button.querySelector('img').alt;
+    figureDialog.querySelector('.dialog-caption').textContent = button.dataset.caption;
+    figureDialog.showModal();
+  });
+});
+figureDialog.addEventListener('click', event => {
+  if (event.target !== figureDialog) return;
+  const bounds = figureDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) figureDialog.close();
+});
+const wechatDialog = document.querySelector('.wechat-dialog');
+document.querySelector('.wechat-link').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  wechatDialog.showModal();
+});
+document.querySelector('[data-copy-email]').addEventListener('click', async event => {
+  const status = document.querySelector('.copy-status');
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(event.currentTarget.dataset.copyEmail);
+    status.textContent = 'Copied!';
+  } catch {
+    status.textContent = 'Please select and copy the address above.';
+  }
+});
+document.querySelectorAll('.paper-actions').forEach(actions => {
+  const controls = Array.from(actions.querySelectorAll('button[aria-controls]'));
+  controls.forEach(control => {
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      const opening = control.getAttribute('aria-expanded') === 'false';
+      controls.forEach(button => {
+        const expanded = button === control && opening;
+        button.setAttribute('aria-expanded', String(expanded));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+      });
+    });
+  });
+});
+
+const canvas = document.querySelector('.embers');
+const context = canvas.getContext('2d');
+const motionButton = document.querySelector('.motion-button');
+const portraitFrame = document.querySelector('.portrait-frame');
+const portraitCat = portraitFrame.querySelector('.portrait-cat');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const catActions = ['paw', 'roll', 'stretch'];
+let lastCatAction;
+let catGaze = 'rest';
+let petTimer;
+
+function setCatGaze(pose) {
+  catGaze = pose;
+  if (!portraitCat.hasAttribute('data-performing')) portraitCat.dataset.pose = pose;
+}
+
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return;
+  const { left, top, width, height } = portraitCat.getBoundingClientRect();
+  const dx = event.clientX - (left + width * .44);
+  const dy = event.clientY - (top + height * .47);
+  const near = Math.hypot(dx, dy) < Math.max(125, width * 1.6);
+  let pose = 'rest';
+  if (near && Math.abs(dx) > 12) pose = dx < 0 ? 'left' : 'right';
+  if (pose !== catGaze) setCatGaze(pose);
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => setCatGaze('rest'));
+
+portraitCat.addEventListener('click', () => {
+  const choices = catActions.filter(action => action !== lastCatAction);
+  lastCatAction = choices[Math.floor(Math.random() * choices.length)];
+  portraitCat.setAttribute('data-performing', '');
+  portraitCat.dataset.pose = lastCatAction;
+  clearTimeout(petTimer);
+  petTimer = setTimeout(() => {
+    portraitCat.removeAttribute('data-performing');
+    portraitCat.dataset.pose = catGaze;
+  }, 1050);
+});
+let pausedByUser = false;
+let animationFrame = 0;
+let elapsed = 0;
+let previousTime = 0;
+let width = 0;
+let height = 0;
+const sparks = [];
+const sparkPalettes = [
+  { core: '#ffebba', glow: '#ff9753', rim: '#d84c27' },
+  { core: '#fff3cc', glow: '#ffb36e', rim: '#ef6d39' },
+  { core: '#ffd5a3', glow: '#fa7153', rim: '#bc3b2b' }
+];
+
+function makeSpark() {
+  const foreground = Math.random() < 0.16;
+  return {
+    x: Math.random(),
+    phase: Math.random(),
+    duration: foreground ? 5 + Math.random() * 7 : 10 + Math.random() * 22,
+    drift: (Math.random() - 0.4) * (foreground ? 0.43 : 0.26),
+    sway: 0.006 + Math.random() * 0.025,
+    radius: foreground ? 1.35 + Math.random() * 1.5 : 0.55 + Math.random() ** 2 * 1.3,
+    strength: 0.52 + Math.random() * 0.48,
+    palette: sparkPalettes[Math.floor(Math.random() * sparkPalettes.length)],
+    tail: foreground ? 5 + Math.random() * 8 : Math.random() * 3,
+    flameRate: 2.5 + Math.random() * 5,
+    foreground
+  };
+}
+
+function horizontalPosition(spark, phase) {
+  return spark.x + phase * spark.drift
+    + Math.sin(phase * 6 + spark.phase * 8) * spark.sway
+    + Math.sin(phase * 14 + spark.phase * 4) * spark.sway * 0.25;
+}
+
+function paintSparks() {
+  context.clearRect(0, 0, width, height);
+  sparks.forEach(spark => {
+    const phase = (spark.phase + elapsed / spark.duration) % 1;
+    const rawX = horizontalPosition(spark, phase);
+    const x = ((rawX + 1) % 1) * width;
+    const y = height * (1.04 - phase * 1.1);
+    const life = Math.sin(Math.PI * phase) ** 0.65;
+    const glow = 0.72 + 0.28 * Math.sin(elapsed * spark.flameRate + spark.phase * 24);
+    const heat = 0.8 + 0.2 * Math.sin(elapsed * 1.5 + spark.phase * 7);
+    const alpha = life * glow * heat * spark.strength;
+    const { core, glow: warm, rim } = spark.palette;
+    const haloSize = spark.radius * (spark.foreground ? 6.2 : 4.4);
+    const halo = context.createRadialGradient(x, y, 0, x, y, haloSize);
+    halo.addColorStop(0, warm);
+    halo.addColorStop(0.24, rim + 'a0');
+    halo.addColorStop(1, rim + '00');
+    context.globalAlpha = alpha * 0.58;
+    context.fillStyle = halo;
+    context.fillRect(x - haloSize, y - haloSize, haloSize * 2, haloSize * 2);
+
+    const dx = (rawX - horizontalPosition(spark, phase - 0.006)) * width;
+    const dy = height * 0.0066;
+    const length = Math.hypot(dx, dy);
+    const tailX = x - spark.tail * dx / length;
+    const tailY = y + spark.tail * dy / length;
+    if (spark.tail > 2) {
+      const trail = context.createLinearGradient(tailX, tailY, x, y);
+      trail.addColorStop(0, rim + '00');
+      trail.addColorStop(0.65, rim);
+      trail.addColorStop(1, warm);
+      context.globalAlpha = alpha * 0.83;
+      context.strokeStyle = trail;
+      context.lineWidth = Math.max(0.9, spark.radius * 0.86);
+      context.lineCap = 'round';
+      context.beginPath();
+      context.moveTo(tailX, tailY);
+      context.lineTo(x, y);
+      context.stroke();
+    }
+
+    context.globalAlpha = alpha;
+    context.fillStyle = rim;
+    context.beginPath();
+    context.ellipse(x, y, spark.radius * 0.83, spark.radius * 1.07, Math.atan2(dx, dy), 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = core;
+    context.beginPath();
+    context.ellipse(x, y, spark.radius * 0.48, spark.radius * 0.72, Math.atan2(dx, dy), 0, Math.PI * 2);
+    context.fill();
+  });
+  context.globalAlpha = 1;
+}
+
+function sizeSparks() {
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  const scale = Math.min(window.devicePixelRatio || 1, 1.75);
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  const count = Math.min(230, Math.max(86, Math.round(width * height / 5400)));
+  while (sparks.length < count) sparks.push(makeSpark());
+  sparks.length = count;
+  paintSparks();
+}
+
+function animateSparks(time) {
+  if (previousTime) elapsed += Math.min((time - previousTime) / 1000, 0.06);
+  previousTime = time;
+  paintSparks();
+  animationFrame = requestAnimationFrame(animateSparks);
+}
+
+function syncMotion() {
+  motionButton.hidden = reducedMotion.matches;
+  motionButton.textContent = pausedByUser ? 'Resume motion' : 'Pause motion';
+  portraitFrame.toggleAttribute('data-idle-paused', pausedByUser || document.hidden);
+  if (pausedByUser || reducedMotion.matches || document.hidden) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    previousTime = 0;
+  } else if (!animationFrame) {
+    animationFrame = requestAnimationFrame(animateSparks);
+  }
+}
+
+if (context) {
+  sizeSparks();
+  syncMotion();
+  window.addEventListener('resize', sizeSparks);
+  reducedMotion.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
+  motionButton.addEventListener('click', () => {
+    pausedByUser = !pausedByUser;
+    syncMotion();
+  });
+}
