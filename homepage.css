@@ -354,7 +354,7 @@ h1 {
 .author-role span, .paper-status, .muted { color: var(--muted); }
 .paper-affiliations {
   position: relative;
-  top: -.16em;
+  top: -.035em;
   display: inline-flex;
   align-items: center;
   gap: .5rem;
