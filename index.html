@@ -10,8 +10,14 @@
   <meta property="og:type" content="website">
   <title>Ziwei Yan, Nanjing University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="homepage.css?v=b15d003d8ce4">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="homepage.css?v=31589c76febe">
+  <link rel="stylesheet" href="academic.css?v=45ffa8bfcc3e">
+  <script>
+    if (new URLSearchParams(location.search).get('view') === 'academic') {
+      document.documentElement.dataset.view = 'academic';
+    }
+  </script>
+  <script src="script.js?v=88462d1aff0b" defer></script>
 </head>
 <body>
   <div class="winter-scene" aria-hidden="true"></div>
@@ -21,6 +27,7 @@
   <main id="main">
     <section id="about" class="hero" aria-labelledby="name">
       <nav class="hero-nav wrap" aria-label="Main navigation">
+        <a class="academic-brand" href="#about">Ziwei Yan</a>
         <div class="nav-links">
           <a href="#research">Research</a>
           <a href="#background">Experience</a>
@@ -33,7 +40,11 @@
           <p class="affiliation">Undergraduate Researcher, <span class="university-name"><span class="university-icon" aria-hidden="true"></span>Nanjing University</span></p>
         </div>
         <div class="portrait-frame">
-          <img class="profile-portrait" src="assets/ziwei-yan-portrait.jpg" alt="Portrait of Ziwei Yan" width="1280" height="1280">
+          <button class="portrait-switch" type="button" aria-label="Academic view" aria-pressed="false" title="Switch to academic view" hidden>
+            <img class="profile-portrait" src="assets/ziwei-yan-portrait.jpg" alt="Portrait of Ziwei Yan" width="1280" height="1280">
+            <span class="portrait-switch-label" aria-hidden="true">Academic view</span>
+          </button>
+          <noscript><img class="profile-portrait" src="assets/ziwei-yan-portrait.jpg" alt="Portrait of Ziwei Yan" width="1280" height="1280"></noscript>
           <button class="portrait-cat" type="button" aria-label="Play with the pixel cat" data-pose="rest">
             <span class="cat-sprite" aria-hidden="true"></span>
           </button>
@@ -182,7 +193,10 @@
     </div>
   </main>
 
-  <footer class="footer wrap"><a href="#about">Back to top</a></footer>
+  <footer class="footer wrap">
+    <a class="academic-credit" href="https://github.com/luost26/academic-homepage">Academic homepage template</a>
+    <a href="#about">Back to top</a>
+  </footer>
   </div>
   <button class="motion-button" type="button" hidden>Pause motion</button>
   <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false">

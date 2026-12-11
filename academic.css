@@ -1,0 +1,221 @@
+/* Card layout and typography adapted from academic-homepage by Shitong Luo.
+   MIT license: assets/academic-homepage-LICENSE.txt. */
+@font-face {
+  font-family: 'Lato';
+  src: url('assets/fonts/Lato-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lato';
+  src: url('assets/fonts/Lato-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+html[data-view='academic'] {
+  --ink: #212529;
+  --heading: #212529;
+  --muted: #52606c;
+  --link: #075b9e;
+  --paper: #fff;
+  --rule: #e4e7eb;
+  --ui: 'Lato', system-ui, sans-serif;
+  --academic-width: 1110px;
+  --academic-gutter: clamp(1rem, 3vw, 2rem);
+  scroll-padding-top: 4.6rem;
+}
+
+[data-view='academic'] body {
+  background: #f8f9fa;
+  font: 1rem/1.55 var(--ui);
+  -webkit-text-stroke-width: 0;
+}
+[data-view='academic'] h2,
+[data-view='academic'] h3 { text-shadow: none; }
+[data-view='academic'] :is(.winter-scene, .embers, .portrait-cat) { display: none; }
+[data-view='academic'] .page-sheet {
+  width: min(var(--academic-width), calc(100% - 2 * var(--academic-gutter)));
+  margin: 5rem auto 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+[data-view='academic'] .wrap { width: 100%; }
+[data-view='academic'] .hero-nav {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  padding: .84rem max(var(--academic-gutter), calc((100% - var(--academic-width)) / 2));
+  background: rgb(255 255 255 / .86);
+  border: 0;
+  box-shadow: 0 .125rem .25rem rgb(0 0 0 / .075);
+  backdrop-filter: blur(12px);
+}
+[data-view='academic'] .academic-brand {
+  display: inline;
+  color: var(--heading);
+  font-weight: 700;
+  white-space: nowrap;
+}
+[data-view='academic'] .nav-links { gap: clamp(.7rem, 3vw, 1.6rem); font-size: .95rem; }
+[data-view='academic'] .nav-links a { color: var(--muted); }
+[data-view='academic'] .nav-links a:hover { color: var(--link); }
+[data-view='academic'] :is(.hero-body, .section) {
+  padding: clamp(1.25rem, 4.25vw, 3rem);
+  background: #fff;
+  border: 0;
+  border-radius: .8rem;
+  box-shadow: 0 .125rem .25rem rgb(0 0 0 / .075);
+  text-align: left;
+}
+[data-view='academic'] .hero-body {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'identity portrait' 'bio portrait' 'links links';
+  gap: .65rem clamp(1.5rem, 5vw, 3rem);
+}
+[data-view='academic'] .hero-identity { text-align: left; }
+[data-view='academic'] .hero-identity h1 {
+  font: 400 clamp(2.25rem, 4vw, 2.65rem)/1.12 var(--ui);
+}
+[data-view='academic'] .affiliation {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+[data-view='academic'] .affiliation .university-name { display: inline-flex; }
+[data-view='academic'] .bio { max-width: none; margin: 0; font-size: 1rem; }
+[data-view='academic'] .portrait-frame { width: clamp(8rem, 18vw, 13rem); }
+[data-view='academic'] .portrait-frame::before,
+[data-view='academic'] .portrait-frame::after { display: none; }
+[data-view='academic'] .portrait-switch { border-radius: .4rem; }
+[data-view='academic'] .profile-portrait {
+  padding: .25rem;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: .4rem;
+  box-shadow: none;
+}
+[data-view='academic'] .portrait-switch-label {
+  bottom: .52rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .72rem;
+}
+[data-view='academic'] .profile-links {
+  display: flex;
+  justify-content: flex-start;
+  gap: .45rem 1.15rem;
+  margin-top: .4rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+  font-size: .92rem;
+}
+[data-view='academic'] .profile-links a {
+  display: inline-flex;
+  gap: .3rem;
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+[data-view='academic'] .profile-links svg,
+[data-view='academic'] .paper-actions svg { width: 1rem; height: 1rem; }
+[data-view='academic'] .section { margin-top: 1.45rem; padding: 1.4rem 1.6rem; }
+[data-view='academic'] .section h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.13rem;
+  font-style: normal;
+}
+[data-view='academic'] .paper {
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.3rem;
+  padding: 1rem 0;
+}
+[data-view='academic'] .paper:last-child { padding-bottom: 0; }
+[data-view='academic'] .paper-visual { order: 0; gap: 0; padding-top: .15rem; }
+[data-view='academic'] .paper-visual > :nth-child(n+2) { display: none; }
+[data-view='academic'] .paper-body { max-width: none; margin: 0; }
+[data-view='academic'] .paper-heading { font: 1.035rem/1.35 var(--ui); text-wrap: wrap; }
+[data-view='academic'] .paper-affiliations { display: none; }
+[data-view='academic'] .author-role,
+[data-view='academic'] .paper-status,
+[data-view='academic'] .paper-summary { font-size: .9rem; line-height: 1.46; }
+[data-view='academic'] .author-group,
+[data-view='academic'] .paper-status > span { display: inline; }
+[data-view='academic'] .author-role strong,
+[data-view='academic'] .author-credit { color: inherit; }
+[data-view='academic'] .paper-actions {
+  display: flex;
+  justify-content: flex-start;
+  font-size: .87rem;
+}
+[data-view='academic'] .detail-content { font-size: .9rem; }
+[data-view='academic'] .timeline { margin-top: .85rem; }
+[data-view='academic'] .timeline-row { grid-template-columns: 10rem minmax(0, 1fr); gap: .5rem 1.25rem; }
+[data-view='academic'] .timeline-date { font-size: .92rem; }
+[data-view='academic'] .timeline-date br { display: initial; }
+[data-view='academic'] .timeline-date span { margin-left: 0; }
+[data-view='academic'] .timeline-row h3 { font-size: 1.025rem; }
+[data-view='academic'] .timeline-row p:not(.timeline-date),
+[data-view='academic'] .contact p { max-width: none; margin-inline: 0; font-size: .95rem; }
+[data-view='academic'] .email-link { margin-inline: 0; }
+[data-view='academic'] .footer {
+  justify-content: space-between;
+  padding-inline: .05rem;
+  font: .83rem/1.45 var(--ui);
+}
+[data-view='academic'] .academic-credit { display: inline; }
+
+[data-changing-view] .portrait-switch { view-transition-name: profile-portrait; }
+::view-transition-group(profile-portrait),
+::view-transition-old(profile-portrait),
+::view-transition-new(profile-portrait) { animation-duration: .52s; }
+::view-transition-old(profile-portrait) {
+  animation-name: portrait-fold-out;
+  animation-timing-function: ease-in;
+}
+::view-transition-new(profile-portrait) {
+  animation-name: portrait-fold-in;
+  animation-timing-function: ease-out;
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .4s; }
+@keyframes portrait-fold-out {
+  0% { transform: perspective(620px) rotateY(0deg); opacity: 1; }
+  48%, 100% { transform: perspective(620px) rotateY(-92deg); opacity: 0; }
+}
+@keyframes portrait-fold-in {
+  0%, 48% { transform: perspective(620px) rotateY(92deg); opacity: 0; }
+  100% { transform: perspective(620px) rotateY(0deg); opacity: 1; }
+}
+
+@media (max-width: 42rem) {
+  [data-view='academic'] .hero-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'identity portrait' 'bio bio' 'links links';
+    gap: .82rem .8rem;
+  }
+  [data-view='academic'] .hero-identity { align-self: center; }
+  [data-view='academic'] .hero-identity h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  [data-view='academic'] .portrait-frame { width: clamp(5.65rem, 24vw, 8rem); }
+  [data-view='academic'] .portrait-switch-label { font-size: .61rem; }
+  [data-view='academic'] .nav-links { gap: clamp(.55rem, 2.5vw, .85rem); font-size: .83rem; }
+  [data-view='academic'] .section { padding: 1.2rem; }
+  [data-view='academic'] .paper { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  [data-view='academic'] .paper-visual { order: 1; max-width: 16rem; }
+  [data-view='academic'] .timeline-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  [data-view='academic'] .timeline-date br { display: none; }
+  [data-view='academic'] .timeline-date span { margin-left: .2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

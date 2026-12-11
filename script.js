@@ -48,12 +48,57 @@ const canvas = document.querySelector('.embers');
 const context = canvas.getContext('2d');
 const motionButton = document.querySelector('.motion-button');
 const portraitFrame = document.querySelector('.portrait-frame');
+const portraitSwitch = portraitFrame.querySelector('.portrait-switch');
+const switchLabel = portraitSwitch.querySelector('.portrait-switch-label');
 const portraitCat = portraitFrame.querySelector('.portrait-cat');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const page = document.documentElement;
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const catActions = ['paw', 'roll', 'stretch'];
 let lastCatAction;
 let catGaze = 'rest';
 let petTimer;
+let changingView = false;
+
+function setAcademicView(active) {
+  if (active) page.dataset.view = 'academic';
+  else delete page.dataset.view;
+  portraitSwitch.setAttribute('aria-pressed', String(active));
+  portraitSwitch.title = active ? 'Switch to winter view' : 'Switch to academic view';
+  switchLabel.textContent = active ? 'Winter view' : 'Academic view';
+  themeColor.content = active ? '#f8f9fa' : '#dce9f2';
+  if (context && !active) sizeSparks();
+  syncMotion();
+}
+
+function academicViewFromUrl() {
+  return new URLSearchParams(location.search).get('view') === 'academic';
+}
+
+async function flipPortrait(update) {
+  if (typeof document.startViewTransition === 'function') {
+    page.setAttribute('data-changing-view', '');
+    try {
+      const transition = document.startViewTransition(update);
+      await transition.finished;
+    } finally {
+      page.removeAttribute('data-changing-view');
+    }
+  } else if (typeof portraitSwitch.animate === 'function') {
+    const fold = 'perspective(620px) rotateY(90deg)';
+    await portraitSwitch.animate([{ transform: 'none' }, { transform: fold }], {
+      duration: 230,
+      easing: 'ease-in',
+    }).finished;
+    update();
+    await portraitSwitch.animate([{ transform: fold }, { transform: 'none' }], {
+      duration: 270,
+      easing: 'ease-out',
+    }).finished;
+  } else {
+    update();
+  }
+}
 
 function setCatGaze(pose) {
   catGaze = pose;
@@ -61,7 +106,7 @@ function setCatGaze(pose) {
 }
 
 document.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch') return;
+  if (event.pointerType === 'touch' || page.dataset.view === 'academic') return;
   const { left, top, width, height } = portraitCat.getBoundingClientRect();
   const dx = event.clientX - (left + width * .44);
   const dy = event.clientY - (top + height * .47);
@@ -174,6 +219,7 @@ function paintSparks() {
 }
 
 function sizeSparks() {
+  if (page.dataset.view === 'academic') return;
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   const scale = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -194,10 +240,11 @@ function animateSparks(time) {
 }
 
 function syncMotion() {
-  motionButton.hidden = reducedMotion.matches;
+  const quietView = page.dataset.view === 'academic' || reducedMotion.matches;
+  motionButton.hidden = quietView || !context;
   motionButton.textContent = pausedByUser ? 'Resume motion' : 'Pause motion';
-  portraitFrame.toggleAttribute('data-idle-paused', pausedByUser || document.hidden);
-  if (pausedByUser || reducedMotion.matches || document.hidden) {
+  portraitFrame.toggleAttribute('data-idle-paused', pausedByUser || quietView || document.hidden);
+  if (!context || pausedByUser || quietView || document.hidden) {
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     previousTime = 0;
@@ -207,8 +254,6 @@ function syncMotion() {
 }
 
 if (context) {
-  sizeSparks();
-  syncMotion();
   window.addEventListener('resize', sizeSparks);
   reducedMotion.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
@@ -217,3 +262,30 @@ if (context) {
     syncMotion();
   });
 }
+
+setAcademicView(academicViewFromUrl());
+portraitSwitch.hidden = false;
+window.addEventListener('popstate', () => setAcademicView(academicViewFromUrl()));
+portraitSwitch.addEventListener('click', async () => {
+  if (changingView) return;
+  const next = page.dataset.view !== 'academic';
+  function updateView() {
+    const url = new URL(location.href);
+    if (next) url.searchParams.set('view', 'academic');
+    else url.searchParams.delete('view');
+    setAcademicView(next);
+    if (url.href !== location.href && url.protocol !== 'file:') {
+      history.pushState(null, '', url);
+    }
+  }
+
+  changingView = true;
+  try {
+    if (reducedMotion.matches) updateView();
+    else await flipPortrait(updateView);
+  } catch {
+    if ((page.dataset.view === 'academic') !== next) updateView();
+  } finally {
+    changingView = false;
+  }
+});
