@@ -92,12 +92,8 @@ html[data-view='academic'] {
 [data-view='academic'] .portrait-frame { width: clamp(8rem, 18vw, 13rem); margin-bottom: 0; }
 [data-view='academic'] .portrait-frame::before,
 [data-view='academic'] .portrait-frame::after { display: none; }
-[data-view='academic'] .portrait-switch { border-radius: .4rem; }
 [data-view='academic'] .profile-portrait {
-  padding: .25rem;
-  background: #fff;
-  border: 1px solid #dee2e6;
-  border-radius: .4rem;
+  border: 0;
   box-shadow: none;
 }
 [data-view='academic'] .profile-links {
