@@ -556,7 +556,7 @@ h1 {
   .section h2 { font-size: 1.85rem; }
   .research > h2 { margin-bottom: .3rem; }
   .paper { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.3rem 0; }
-  .paper-heading { text-wrap: balance; }
+  .paper-heading, .timeline-date { text-align: left; }
   .paper-body, .contact p { max-width: 31rem; margin-inline: auto; }
   .paper-affiliations { margin-inline: .22rem; }
   .author-group, .paper-status > span { display: block; }
