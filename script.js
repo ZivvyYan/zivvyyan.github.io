@@ -66,23 +66,37 @@ let catGaze = 'rest';
 let petTimer;
 let changingView = false;
 
-function isBirthday(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    month: 'numeric',
-    day: 'numeric',
-    timeZone: 'Asia/Shanghai',
-  }).formatToParts(date);
+const birthdayCalendar = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  timeZone: 'Asia/Shanghai',
+});
+
+function birthdayEndTime(date = new Date()) {
+  const parts = birthdayCalendar.formatToParts(date);
   const day = Number(parts.find(part => part.type === 'day').value);
   const month = Number(parts.find(part => part.type === 'month').value);
-  return month === 2 && day === 2;
+  if (month !== 2 || day !== 2) return null;
+
+  const year = Number(parts.find(part => part.type === 'year').value);
+  // February 3 at midnight in China is February 2 at 16:00 UTC.
+  return Date.UTC(year, 1, 2, 16);
 }
 
-cabinCandles.toggleAttribute('data-lit', isBirthday());
+cabinCandles.toggleAttribute('data-lit', birthdayEndTime() !== null);
 cabinCandles.hidden = false;
 cabinCandles.addEventListener('click', () => {
   cabinCandles.setAttribute('data-lit', '');
+  const endTime = birthdayEndTime();
+  if (endTime === null || !cabinWish.hidden) return;
+
   cabinWish.hidden = false;
   cabinCandles.setAttribute('aria-expanded', 'true');
+  setTimeout(() => {
+    cabinWish.hidden = true;
+    cabinCandles.setAttribute('aria-expanded', 'false');
+  }, endTime - Date.now());
 });
 
 function syncThemeColor() {
