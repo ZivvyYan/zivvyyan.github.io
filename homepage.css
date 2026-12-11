@@ -213,6 +213,119 @@ html:not([data-season]) [data-landscape='winter'],
 .season-pulls button:is(:hover, :focus-visible, [aria-pressed='true'])::after { filter: brightness(1.16); }
 .season-pulls button:active { --drop: 8px; }
 .season-pulls button:focus-visible { outline-offset: -2px; outline-color: #fff9de; border-radius: 0 0 .35rem .35rem; }
+.cabin-candles {
+  position: fixed;
+  z-index: 2;
+  left: clamp(min(calc(50% + 27rem), calc(100% - 1.35rem)), calc(50% + max(32.6vw, 57.93vh)), calc(100% - 1.35rem));
+  top: min(calc(100% - 1.35rem), calc(56% + max(37.5vh, 21.1vw)));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 2.1rem;
+  height: 2.35rem;
+  padding: 0 0 .6rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  touch-action: manipulation;
+}
+.cabin-candles:focus-visible { outline-color: #ffdf8a; outline-offset: -2px; }
+[data-view='academic'] .cabin-candles { display: none; }
+.cabin-candle {
+  position: relative;
+  width: 4px;
+  height: 8px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #dca25b, #fff0bc 57%, #b27946);
+  box-shadow: 0 0 2px #2e1e18b3;
+}
+.cabin-candle:nth-child(2) { height: 6px; }
+.cabin-candle::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: 3px;
+  background: #56381c;
+  content: "";
+}
+.cabin-candle::after {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  width: 5px;
+  height: 8px;
+  border-radius: 65% 42% 57% 45%;
+  background: radial-gradient(ellipse at 48% 77%, #fff6cb 16%, #ffd67f 47%, #d77a3a 81%);
+  box-shadow: 0 0 5px 2px #ffbd6466, 0 0 14px 5px #ffc0634d;
+  opacity: 0;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  transition: opacity .22s ease;
+  content: "";
+}
+.cabin-candles:is([data-lit], :hover, :focus-visible) .cabin-candle::after {
+  opacity: 1;
+  animation: cabin-flicker 2.2s ease-in-out infinite alternate;
+}
+.cabin-candles .cabin-candle:nth-child(2)::after { animation-delay: -.8s; }
+[data-scene-paused] .cabin-candle::after { animation-play-state: paused !important; }
+@keyframes cabin-flicker {
+  0%, 40%, 100% { transform: translateX(-50%) rotate(-5deg) scaleY(.92); }
+  62%, 82% { transform: translateX(-50%) rotate(6deg) scaleY(1.08); }
+}
+.cabin-lantern {
+  position: fixed;
+  width: min(19rem, calc(100% - 2rem));
+  padding: 2.35rem 1.4rem 1.65rem;
+  overflow: hidden;
+  border: 1px solid #d2a15e;
+  border-radius: 1.05rem;
+  background: radial-gradient(ellipse at 50% 40%, #fff2ce, transparent 70%), #f6e5cb;
+  color: #633523;
+  text-align: center;
+  box-shadow: 0 0 5rem #ec9d4c50, inset 0 0 1.75rem #b66d351a;
+  -webkit-text-stroke-width: 0;
+}
+.cabin-lantern[open] { animation: lantern-open .32s ease-out; }
+.cabin-lantern::backdrop { background: #21192377; backdrop-filter: blur(4px); }
+@keyframes lantern-open {
+  from { opacity: 0; transform: translateY(6px) scale(.96); }
+}
+.lantern-close {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid #b0794b5e;
+  border-radius: 50%;
+  background: #fff5deaa;
+  color: #754629;
+  font: 400 1.25rem/1 var(--ui);
+}
+.lantern-mark {
+  width: 5.25rem;
+  margin: 0 auto .74rem;
+  border: 1px solid #c68147;
+  border-radius: 46% 46% 42% 42%;
+  background: radial-gradient(ellipse at 50% 58%, #ffe8a4, #f2ab69);
+  box-shadow: 0 0 1.35rem #f6ac4b55, inset 0 0 1rem #b9693c47;
+  font: 700 2.9rem/1.7 'Kaiti SC', KaiTi, STKaiti, 'Songti SC', serif;
+}
+.lantern-wish { margin-top: .55rem; font: 1.05rem/1.5 'Songti SC', SimSun, serif; }
+.lantern-water {
+  display: block;
+  width: 6rem;
+  margin: .95rem auto 0;
+  fill: none;
+  stroke: #a06a4f;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
 .page-sheet {
   width: min(52rem, calc(100% - 9rem));
   margin: clamp(1.25rem, 5vh, 4rem) auto;
@@ -687,6 +800,7 @@ h1 {
   .hero-body { padding: 2.5rem 0 2.1rem; }
   .profile-links { --link-spacing: .55rem; }
   .ridge-hiker { left: calc(100% - 1.65rem); width: 1.2rem; --climb-run: .65rem; --climb-rise: 3rem; }
+  .cabin-candles { left: calc(100% - 1.05rem); top: 77%; }
 }
 
 @media (max-width: 45rem) {
@@ -701,6 +815,7 @@ h1 {
   .wrap { width: calc(100% - 2rem); }
   .hero-nav { justify-content: center; padding: .9rem 0; }
   .ridge-hiker { left: calc(100% - 1rem); width: .92rem; --climb-run: .26rem; --climb-rise: 2.8rem; }
+  .cabin-candles { left: calc(100% - .85rem); width: 1.65rem; gap: 3px; }
   .nav-links { gap: clamp(.9rem, 5vw, 1.45rem); font-size: .8125rem; }
   .hero-body {
     grid-template-columns: minmax(0, 1fr);
@@ -786,7 +901,7 @@ h1 {
   h2, h3 { text-shadow: none; }
   body, .page-sheet { background: white; color: black; }
   .page-sheet { width: 100%; margin: 0; border: 0; box-shadow: none; backdrop-filter: none; }
-  .season-scene, .season-pulls, .embers, .hero-nav, .motion-button, .portrait-cat, .skip-link, .copy-email, .footer a { display: none; }
+  .season-scene, .season-pulls, .cabin-candles, .cabin-lantern, .embers, .hero-nav, .motion-button, .portrait-cat, .skip-link, .copy-email, .footer a { display: none; }
   .portrait-frame::before, .portrait-frame::after { display: none; }
   .bio, .affiliation, .profile-links a, .file-type { color: black; }
   .wrap { width: 100%; }

@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <title>Ziwei Yan, Nanjing University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="homepage.css?v=ffbcaeddf999">
+  <link rel="stylesheet" href="homepage.css?v=c84bd0a00b66">
   <link rel="stylesheet" href="academic.css?v=1bc841ae1a63">
   <script>
     function seasonInNanjing(date = new Date()) {
@@ -25,7 +25,7 @@
       document.documentElement.dataset.view = 'academic';
     }
   </script>
-  <script src="script.js?v=9aa8aa2af901" defer></script>
+  <script src="script.js?v=14762f638ed8" defer></script>
 </head>
 <body>
   <div class="season-scene" aria-hidden="true">
@@ -57,6 +57,10 @@
     <button type="button" data-pull="autumn" aria-label="Autumn" aria-pressed="false"></button>
     <button type="button" data-pull="winter" aria-label="Winter" aria-pressed="false"></button>
   </div>
+  <button class="cabin-candles" type="button" aria-label="Light the cabin candles" aria-haspopup="dialog" aria-controls="cabin-lantern" hidden>
+    <span class="cabin-candle" aria-hidden="true"></span>
+    <span class="cabin-candle" aria-hidden="true"></span>
+  </button>
   <div class="page-sheet">
   <main id="main">
     <section id="about" class="hero" aria-labelledby="name">
@@ -257,6 +261,14 @@
       <form method="dialog"><button aria-label="Close WeChat QR code" class="dialog-close">Close <span aria-hidden="true">×</span></button></form>
     </div>
     <img class="wechat-qr" src="assets/wechat-qr.webp" width="718" height="718" loading="lazy" alt="Scan this QR code in WeChat to add Ziwei Yan.">
+  </dialog>
+  <dialog class="cabin-lantern" id="cabin-lantern" lang="zh-CN" aria-labelledby="lantern-wish">
+    <form method="dialog"><button class="lantern-close" type="submit" aria-label="关上灯笼">×</button></form>
+    <div class="lantern-mark" aria-hidden="true">嘉</div>
+    <p class="lantern-wish" id="lantern-wish">生日快乐</p>
+    <svg class="lantern-water" viewBox="0 0 142 32" aria-hidden="true" focusable="false">
+      <path d="M42 15c10 0 17-5 29-13 12 8 19 13 29 13m-48 0v7m38-7v7M18 24c12 0 13-2 25-2s13 2 28 2 17-2 29-2 13 2 24 2m-87 6c11 0 13-2 23-2s13 2 24 2 13-2 25-2"/>
+    </svg>
   </dialog>
 </body>
 </html>
