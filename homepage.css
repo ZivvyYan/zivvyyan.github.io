@@ -122,6 +122,41 @@ html:not([data-season]) [data-landscape='winter'],
   z-index: 1;
   transition: opacity .72s cubic-bezier(.25, .6, .3, 1);
 }
+.ridge-hiker {
+  --climb-run: clamp(1.75rem, 4.8vw, 4.4rem);
+  --climb-rise: clamp(2rem, 7vh, 4.8rem);
+  position: absolute;
+  z-index: 2;
+  left: max(85%, min(calc(50% + 26.6rem), calc(100% - 3.7rem)));
+  top: 49%;
+  width: clamp(1.55rem, 2.1vw, 2.05rem);
+  filter: drop-shadow(0 1px 1px #1c283b73) drop-shadow(0 0 1px #fffff4a3);
+  animation: ridge-climb 36s linear -2s infinite;
+}
+.ridge-hiker svg { display: block; width: 100%; overflow: visible; }
+.hiker-front-step, .hiker-back-step {
+  transform-origin: 16px 23px;
+  animation: hiker-step .86s ease-in-out infinite alternate;
+}
+.hiker-back-step { animation-direction: alternate-reverse; }
+.hiker-reach {
+  transform-origin: 18px 16px;
+  animation: hiker-step 1.72s ease-in-out infinite alternate-reverse;
+}
+@keyframes ridge-climb {
+  0% { transform: translate(0, 0); opacity: 0; }
+  6% { opacity: 1; }
+  29% { transform: translate(calc(var(--climb-run) * .29), calc(var(--climb-rise) * -.22)); }
+  63% { transform: translate(calc(var(--climb-run) * .63), calc(var(--climb-rise) * -.68)); }
+  92% { opacity: 1; }
+  100% { transform: translate(var(--climb-run), calc(var(--climb-rise) * -1)); opacity: 0; }
+}
+@keyframes hiker-step {
+  from { transform: rotate(-11deg); }
+  to { transform: rotate(11deg); }
+}
+[data-scene-paused] .ridge-hiker,
+[data-scene-paused] .ridge-hiker svg * { animation-play-state: paused; }
 .embers {
   z-index: 1;
   opacity: var(--season-embers);
@@ -138,8 +173,8 @@ html:not([data-season]) [data-landscape='winter'],
 .season-pulls button {
   --drop: 0px;
   position: relative;
-  width: 1.4rem;
-  height: 2.65rem;
+  width: 1.65rem;
+  height: 2.875rem;
   padding: 0;
   border: 0;
   background: none;
@@ -155,14 +190,14 @@ html:not([data-season]) [data-landscape='winter'],
 .season-pulls button::before {
   top: -.75rem;
   width: 2px;
-  height: calc(1.65rem + var(--cord));
+  height: calc(1.8rem + var(--cord));
   background: linear-gradient(90deg, #31291b8c, #f3e4cacc);
   transform: translate(-50%, var(--drop));
 }
 .season-pulls button::after {
-  top: calc(.85rem + var(--cord));
-  width: .57rem;
-  height: .78rem;
+  top: calc(1rem + var(--cord));
+  width: .72rem;
+  height: .98rem;
   border: 1px solid #fff6;
   border-radius: 55% 55% 64% 64%;
   background: radial-gradient(circle at 32% 27%, #fff9 0, transparent 35%),
@@ -651,6 +686,7 @@ h1 {
   .wrap { width: calc(100% - 2.75rem); }
   .hero-body { padding: 2.5rem 0 2.1rem; }
   .profile-links { --link-spacing: .55rem; }
+  .ridge-hiker { left: calc(100% - 1.65rem); width: 1.2rem; --climb-run: .65rem; --climb-rise: 3rem; }
 }
 
 @media (max-width: 45rem) {
@@ -660,10 +696,11 @@ h1 {
 }
 
 @media (max-width: 39rem) {
-  :root:not([data-view='academic']) .page-sheet { margin-top: max(2.45rem, 5vh); }
+  :root:not([data-view='academic']) .page-sheet { margin-top: max(2.9rem, 5vh); }
   .page-sheet { width: calc(100% - 2rem); margin: max(1rem, 4vh) auto 2.7rem; border-radius: .8rem; }
   .wrap { width: calc(100% - 2rem); }
   .hero-nav { justify-content: center; padding: .9rem 0; }
+  .ridge-hiker { left: calc(100% - 1rem); width: .92rem; --climb-run: .26rem; --climb-rise: 2.8rem; }
   .nav-links { gap: clamp(.9rem, 5vw, 1.45rem); font-size: .8125rem; }
   .hero-body {
     grid-template-columns: minmax(0, 1fr);
@@ -741,6 +778,7 @@ h1 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
   .season-landscape { transition: none; }
+  .ridge-hiker, .ridge-hiker svg * { animation: none !important; }
   .portrait-frame::before, .portrait-frame::after, .portrait-cat * { animation: none !important; }
 }
 

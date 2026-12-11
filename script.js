@@ -285,6 +285,7 @@ function syncMotion() {
   motionButton.hidden = quietView || !context;
   motionButton.textContent = pausedByUser ? 'Resume motion' : 'Pause motion';
   portraitFrame.toggleAttribute('data-idle-paused', pausedByUser || quietView || document.hidden);
+  page.toggleAttribute('data-scene-paused', pausedByUser || quietView || document.hidden);
   if (!context || pausedByUser || quietView || document.hidden) {
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
