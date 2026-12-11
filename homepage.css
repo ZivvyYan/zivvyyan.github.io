@@ -348,22 +348,27 @@ h1 {
 .figure-button img { width: 100%; }
 .figure-overview { mix-blend-mode: multiply; }
 .figure-overview img { height: auto; }
-.paper h3 { font-size: 1.25rem; line-height: 1.24; font-weight: 700; }
+.paper-heading { font-size: 1.25rem; line-height: 1.24; }
+.paper-heading h3 { display: inline; font-size: inherit; font-weight: 700; }
 .author-role { margin-top: .42rem; font-size: 1rem; }
 .author-role span, .paper-status, .muted { color: var(--muted); }
 .paper-affiliations {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: .3rem 1rem;
-  margin: .45rem 0;
-  padding: 0;
-  list-style: none;
+  gap: .55rem;
+  margin-inline-start: .4rem;
+  vertical-align: .08em;
   color: var(--muted);
-  font: 500 .82rem/1.25 var(--ui);
+  font: 500 .75rem/1.25 var(--ui);
+  -webkit-text-stroke-width: 0;
 }
-.paper-affiliations li { display: inline-flex; align-items: center; gap: .35rem; }
-.paper-affiliations img { width: 1.24rem; height: 1.24rem; flex: none; object-fit: contain; }
+.paper-affiliations abbr {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  text-decoration: none;
+}
+.paper-affiliations img { width: 1.04rem; height: 1.04rem; flex: none; object-fit: contain; }
 .paper-affiliations .microsoft-wordmark { width: auto; height: 1.04rem; }
 .paper-status { color: #566177; font-size: 1rem; font-style: italic; }
 .author-role strong, .author-credit { color: #65438e; font-weight: 700; }
@@ -549,9 +554,9 @@ h1 {
   .section h2 { font-size: 1.85rem; }
   .research > h2 { margin-bottom: .3rem; }
   .paper { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.3rem 0; }
-  .paper h3 { text-wrap: balance; }
+  .paper-heading { text-wrap: balance; }
   .paper-body, .contact p { max-width: 31rem; margin-inline: auto; }
-  .paper-affiliations { justify-content: center; }
+  .paper-affiliations { margin-inline: .22rem; }
   .paper-visual { order: 1; gap: .7rem; }
   .paper-actions { justify-content: center; font-size: .94rem; column-gap: .49rem; }
   .detail-content { border-inline-start: 0; border-top: 1px solid var(--rule); padding-top: .55rem; }
