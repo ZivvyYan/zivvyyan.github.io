@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   grid-template-areas:
     'identity portrait'
     'bio portrait'
-    'links portrait';
+    'links links';
   align-items: start;
   column-gap: clamp(1rem, 3vw, 1.85rem);
   padding: 3.1rem 0 2.4rem;
@@ -248,8 +248,8 @@ h1 {
   gap: .34em;
 }
 .university-icon {
-  width: .78em;
-  height: .98em;
+  width: .9em;
+  height: 1.12em;
   flex: none;
   align-self: center;
   background: url('assets/nju-official-mark.png') center / contain no-repeat;
@@ -257,11 +257,12 @@ h1 {
 .bio { grid-area: bio; max-width: 34rem; margin-top: 1.15rem; }
 .bio p + p { margin-top: .6rem; }
 .profile-links {
+  --link-spacing: .9rem;
   grid-area: links;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: .9rem;
+  column-gap: var(--link-spacing);
   row-gap: .55rem;
   margin-top: 1.25rem;
   font: 500 .9rem/1.5 var(--ui);
@@ -273,8 +274,8 @@ h1 {
   white-space: nowrap;
 }
 .profile-links svg {
-  width: 1rem;
-  height: 1rem;
+  width: 1.15rem;
+  height: 1.15rem;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -287,13 +288,13 @@ h1 {
 .profile-links .wechat-link svg { color: #16774d; }
 .profile-links a[href$=".pdf"] svg { color: #8e571e; }
 .profile-links .github-icon {
-  width: .92rem;
-  height: .92rem;
+  width: 1.05rem;
+  height: 1.05rem;
   fill: currentColor;
   stroke: none;
   color: #69479b;
 }
-.profile-links a + a { border-left: 1px solid var(--rule); padding-left: .9rem; }
+.profile-links a + a { border-left: 1px solid var(--rule); padding-left: var(--link-spacing); }
 .file-type { color: var(--muted); font-weight: 400; }
 .motion-button {
   position: fixed;
@@ -367,8 +368,8 @@ h1 {
   gap: .27rem;
 }
 .paper-actions svg {
-  width: .95rem;
-  height: .95rem;
+  width: 1.1rem;
+  height: 1.1rem;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -471,52 +472,81 @@ h1 {
 .dialog-image { width: auto; max-height: 68vh; margin: 1rem auto; border-radius: .65rem; object-fit: contain; }
 .dialog-caption { color: var(--muted); font-size: 1.06rem; }
 
-@media (max-width: 45rem) {
+@media (max-width: 50rem) {
   .page-sheet { width: calc(100% - 3.5rem); }
   .wrap { width: calc(100% - 2.75rem); }
   .hero-body { padding: 2.5rem 0 2.1rem; }
+  .profile-links { --link-spacing: .55rem; }
+}
+
+@media (max-width: 45rem) {
   .winter-scene { background-position: center, center, 60% center; }
   .paper { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 1.1rem; }
   .timeline-row { grid-template-columns: 9rem minmax(0, 1fr); gap: .2rem 1rem; }
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 39rem) {
   .page-sheet { width: calc(100% - 2rem); margin: max(1rem, 4vh) auto 2.7rem; border-radius: .8rem; }
   .wrap { width: calc(100% - 2rem); }
-  .hero-nav { column-gap: .8rem; }
-  .nav-links { gap: .7rem; font-size: .8125rem; }
+  .hero-nav { justify-content: center; padding: .9rem 0; }
+  .nav-links { gap: clamp(.9rem, 5vw, 1.45rem); font-size: .8125rem; }
   .hero-body {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'identity portrait'
-      'bio bio'
-      'links links';
-    column-gap: .75rem;
-    padding: 2.15rem 0 1.85rem;
+      'portrait'
+      'identity'
+      'bio'
+      'links';
+    row-gap: 1rem;
+    padding: 2rem 0 1.65rem;
   }
-  .portrait-frame { width: clamp(4.5rem, 23vw, 6.2rem); }
-  .portrait-cat { top: -26%; right: -11%; width: clamp(3.2rem, 14vw, 3.8rem); }
-  .hero-identity h1 { font-size: clamp(2.05rem, 8.4vw, 2.85rem); }
-  .affiliation { font-size: 1.1rem; }
-  .bio { font-size: 1.06rem; }
-  .profile-links { font-size: .81rem; column-gap: .7rem; }
-  .profile-links a { gap: .26rem; }
-  .profile-links svg { width: .86rem; height: .86rem; }
-  .profile-links .github-icon { width: .82rem; height: .82rem; }
-  .profile-links a + a { padding-left: 0; border-left: 0; }
+  .portrait-frame { justify-self: center; width: clamp(6.2rem, 27vw, 8rem); }
+  .portrait-cat { top: -24%; right: -10%; width: clamp(3.55rem, 15vw, 4.25rem); }
+  .hero-identity { text-align: center; }
+  .hero-identity h1 { font-size: clamp(2.7rem, 10vw, 3.5rem); }
+  .affiliation { margin-top: .35rem; font-size: 1.08rem; }
+  .affiliation .university-name { display: flex; justify-content: center; }
+  .bio { margin-top: 0; font-size: 1.06rem; }
+  .profile-links {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    margin-top: 0;
+    padding-top: .4rem;
+    font-size: clamp(.72rem, 2.6vw, .84rem);
+  }
+  .profile-links a {
+    display: grid;
+    grid-template-rows: 1.3rem auto;
+    align-content: start;
+    justify-items: center;
+    gap: .24rem;
+    min-height: 3rem;
+    padding: .25rem .1rem;
+    text-align: center;
+    white-space: normal;
+  }
+  .profile-links svg { width: 1.2rem; height: 1.2rem; }
+  .profile-links .github-icon { width: 1.1rem; height: 1.1rem; }
+  .profile-links a + a { padding-left: .1rem; border-left: 0; }
   .profile-links .file-type { display: none; }
   .section { padding: 2rem 0; }
-  .section h2 { font-size: 1.85rem; }
+  .section h2 { font-size: 1.85rem; text-align: center; }
   .research > h2 { margin-bottom: .3rem; }
   .paper { grid-template-columns: 1fr; gap: .9rem; padding: 1.3rem 0; }
-  .paper-visual { order: 1; }
+  .paper-visual { order: 1; gap: .7rem; }
   .paper-actions { font-size: .94rem; column-gap: .49rem; }
-  .paper-actions svg { width: .85rem; height: .85rem; }
-  .paper-visual { max-width: 24rem; }
   .timeline-row { grid-template-columns: 1fr; }
   .timeline-date br { display: none; }
   .timeline-date span { margin-left: .25rem; }
   .motion-button { right: .6rem; bottom: .6rem; }
   .embers { mask-image: linear-gradient(90deg, #000, #0007 12%, #0006 50%, #0007 88%, #000); }
+}
+
+@media (max-width: 23rem) {
+  .paper-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paper-actions button { justify-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
